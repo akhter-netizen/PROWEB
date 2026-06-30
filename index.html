@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LS Riwaq - Where Elegance Meets Everyday Style</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Google Fonts for modern luxury typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="#home">
+                <span class="logo-en">LS Riwaq</span>
+                <span class="logo-ar">LS رِواق</span>
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="category.html?type=Men">Men</a>
+            <a href="category.html?type=Women">Women</a>
+            <a href="category.html?type=Kids">Kids</a>
+            <a href="category.html?type=Accessories">Accessories</a>
+            <a href="cart.html" id="nav-cart-btn" style="display: none;">🛒 Cart (0)</a>
+            <a href="#login" id="nav-login-btn" class="nav-btn">Login</a>
+            <a href="admin.html" id="nav-admin-btn" class="nav-btn" style="display: none; border-color: var(--gold-primary); color: var(--gold-primary); margin-left: 10px;">Admin Dashboard</a>
+            <span id="nav-user-name"
+                style="display: none; color: var(--gold-primary); font-weight: 500; margin: 0 10px;"></span>
+            <a href="#" id="nav-logout-btn" class="nav-btn" style="display: none;">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="app">
+        <!-- Home View -->
+        <section id="home-view" class="view active">
+            <div class="hero-section">
+                <div class="hero-left">
+                    <h1 class="brand-title">LS Riwaq</h1>
+                    <h2 class="brand-title-ar">LS رِواق</h2>
+                    <p class="slogan">Where Elegance Meets Everyday Style</p>
+                    <a href="#login" class="btn-primary">Shop Now</a>
+                </div>
+                <div class="hero-right">
+                    <div class="slideshow-container" id="hero-slideshow">
+                        <!-- Slides dynamically injected here by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content below fold -->
+            <div class="home-content">
+                <div class="section-title">
+                    <h2>New Arrivals</h2>
+                </div>
+                <div class="products-grid" id="new-arrivals-grid">
+                    <!-- Dummy product cards will be injected here -->
+                </div>
+
+                <div class="section-title">
+                    <h2>Featured Categories</h2>
+                </div>
+                <div class="categories-grid">
+                    <div class="category-card"
+                        style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('assets/images/slideshow_men_1782255742604.png')">
+                        <h3>Men</h3>
+                    </div>
+                    <div class="category-card"
+                        style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('assets/images/slideshow_women_1782255755248.png')">
+                        <h3>Women</h3>
+                    </div>
+                    <div class="category-card"
+                        style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('assets/images/slideshow_kids_1782255767170.png')">
+                        <h3>Kids</h3>
+                    </div>
+                    <div class="category-card"
+                        style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('assets/images/slideshow_acc_1782255778513.png')">
+                        <h3>Accessories</h3>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <h2>Discounts & Offers</h2>
+                </div>
+                <div class="products-grid" id="discounts-grid">
+                    <!-- Dummy product cards will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Login View -->
+        <section id="login-view" class="view">
+            <div class="auth-container">
+                <div class="auth-card glass">
+                    <h2>Login to LS Riwaq</h2>
+                    <form id="login-form">
+                        <div class="input-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block" id="login-btn">Login</button>
+                    </form>
+                    <p class="auth-switch">Don't have an account? <a href="#signup">Sign Up</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signup View -->
+        <section id="signup-view" class="view">
+            <div class="auth-container">
+                <div class="auth-card glass">
+                    <h2>Create Account</h2>
+                    <form id="signup-form">
+                        <div class="input-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="signup-phone">Phone Number</label>
+                            <input type="tel" id="signup-phone" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" required>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block" id="signup-btn">Sign Up</button>
+                    </form>
+                    <p class="auth-switch">Already have an account? <a href="#login">Login</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- OTP View -->
+        <section id="otp-view" class="view">
+            <div class="auth-container">
+                <div class="auth-card glass">
+                    <h2>Verify OTP</h2>
+                    <p class="otp-instruction">Enter the verification code sent to your email.</p>
+                    <form id="otp-form">
+                        <div class="input-group">
+                            <label for="otp-code">OTP Code</label>
+                            <input type="text" id="otp-code" required maxlength="6" placeholder="123456">
+                        </div>
+                        <button type="submit" class="btn-primary btn-block" id="otp-btn">Verify Account</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>LS Riwaq</h3>
+                <p>Where Elegance Meets Everyday Style</p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Shop</a>
+                <a href="#home">About Us</a>
+                <a href="#home">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LS Riwaq (LS رِواق). All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LS Riwaq Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Embedded Style Sheets -->
+    <style>
+        :root {
+            --bg-color: #f4f6f8;
+            --surface: #ffffff;
+            --border: #e9ecef;
+            --text-main: #333333;
+            --text-muted: #6c757d;
+            --primary: #c5a880; /* LS Riwaq Gold */
+            --primary-hover: #b59870;
+            --danger: #dc3545;
+            --danger-hover: #c82333;
+            --info: #0d6efd;
+            --info-hover: #0b5ed7;
+            --success: #198754;
+            --success-hover: #157347;
+            --sidebar-width: 260px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* 2. Dashboard Interface Layout Design */
+        .admin-layout {
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            width: 100%;
+        }
+
+        /* Side Menu Panel */
+        .sidebar {
+            background-color: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.03);
+            z-index: 10;
+        }
+
+        .sidebar h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            background-color: #fdfaf5;
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+        }
+
+        /* Primary Data Work Area */
+        .main-content {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            overflow-y: auto;
+            min-width: 0;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .header-section h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+
+        .badge {
+            background: #e9ecef;
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .card {
+            background-color: var(--surface);
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .card h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Product Creator Form Panel */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ced4da;
+            border-radius: 0.375rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background-color: #fff;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.15);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+
+        .btn-info { background-color: var(--info); color: white; margin-right: 0.5rem; }
+        .btn-info:hover { background-color: var(--info-hover); }
+
+        .btn-danger { background-color: var(--danger); color: white; }
+        .btn-danger:hover { background-color: var(--danger-hover); }
+
+        .btn-success { background-color: var(--success); color: white; margin-right: 0.5rem; }
+        .btn-success:hover { background-color: var(--success-hover); }
+
+        /* Live Inventory Overview Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            font-size: 0.95rem;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background-color: #fdfdfd;
+        }
+
+        .item-id {
+            font-family: monospace;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .thumbnail {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 0.375rem;
+            border: 1px solid var(--border);
+        }
+
+        .edit-input {
+            width: 100%;
+            max-width: 150px;
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 0.25rem;
+            font-size: 0.95rem;
+        }
+        .edit-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .actions-cell {
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-layout">
+        <!-- Side Menu Panel -->
+        <aside class="sidebar">
+            <h2>LS Riwaq</h2>
+            <nav class="nav-links">
+                <a href="#" class="active admin-tab" onclick="showSection('section-creator', this)">Upload Product</a>
+                <a href="#" class="admin-tab" onclick="showSection('section-inventory', this)">Manage Inventory</a>
+                <a href="#" class="admin-tab" onclick="showSection('section-orders', this)">Manage Orders</a>
+                <hr style="margin: 10px 0; border: none; border-bottom: 1px solid var(--border);">
+                <a href="index.html">Live Store Front</a>
+                <a href="#" id="logout-btn">Sign Out</a>
+            </nav>
+        </aside>
+
+        <!-- Primary Data Work Area -->
+        <main class="main-content">
+            <header class="header-section" style="display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <button class="btn btn-info" onclick="window.location.href='index.html'" style="padding: 0.5rem 1rem;">&larr; Back to Store Front</button>
+                    <h1>Admin Panel</h1>
+                </div>
+                <div class="badge" id="admin-badge">Verifying security...</div>
+            </header>
+
+            <!-- Product Creator Form Panel -->
+            <section id="section-creator" class="card admin-section">
+                <h3>Product Creator</h3>
+                <form id="product-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Product Name</label>
+                            <input type="text" id="name" required placeholder="e.g., Silk Abaya">
+                        </div>
+                        <div class="form-group">
+                            <label for="price">Unit Price (Rs)</label>
+                            <input type="number" id="price" step="0.01" required placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="stock">Total Stock Quantity</label>
+                            <input type="number" id="stock" required placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="image">Image URL</label>
+                            <input type="url" id="image" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="">Select Category</option>
+                                <option value="Women's Clothes">Women's Clothes</option>
+                                <option value="Women's Shoes">Women's Shoes</option>
+                                <option value="Women's Accessories">Women's Accessories</option>
+                                <option value="Men's Clothes">Men's Clothes</option>
+                                <option value="Men's Shoes">Men's Shoes</option>
+                                <option value="Men's Accessories">Men's Accessories</option>
+                                <option value="Kids' Clothes">Kids' Clothes</option>
+                                <option value="Kids' Accessories">Kids' Accessories</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Dynamic Variants -->
+                        <div id="dynamic-sizes" class="form-group full-width" style="display: none;">
+                            <label>Available Sizes</label>
+                            <div id="size-options" style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 8px;"></div>
+                        </div>
+
+                        <div id="dynamic-colors" class="form-group full-width">
+                            <label>Available Colors</label>
+                            <div id="color-options-container" style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px;">
+                                <!-- Colors injected via JS -->
+                            </div>
+                            <button type="button" class="btn btn-info" onclick="addColorRow()" style="margin-top: 10px; font-size: 0.8rem; padding: 0.5rem 1rem;">+ Add Color Swatch</button>
+                        </div>
+                        <div class="form-group">
+                            <label for="discount">Discount (Rs)</label>
+                            <input type="number" id="discount" step="0.01" placeholder="0.00" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="shipping">Shipping Fee (Rs)</label>
+                            <input type="number" id="shipping" step="0.01" placeholder="0.00" value="0">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="additional_images">Additional Image URLs (Comma Separated)</label>
+                            <textarea id="additional_images" rows="2" placeholder="https://img1.com, https://img2.com"></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="description">Description</label>
+                            <textarea id="description" rows="3" placeholder="Enter product details..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload Product</button>
+                </form>
+            </section>
+
+            <!-- Live Inventory Overview Table -->
+            <section id="section-inventory" class="card admin-section" style="display: none;">
+                <h3>Live Inventory Overview</h3>
+                <div class="table-container">
+                    <table id="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Item ID</th>
+                                <th>Image Thumbnail</th>
+                                <th>Title Name</th>
+                                <th>Category</th>
+                                <th>Price (Rs)</th>
+                                <th>Stock Left</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-body">
+                            <tr><td colspan="6">Loading database...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Order Summary Table -->
+            <section id="section-orders" class="card admin-section" style="display: none;">
+                <h3>Order Summary</h3>
+                <div class="table-container">
+                    <table id="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>User ID</th>
+                                <th>Total (Rs)</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-body">
+                            <tr><td colspan="5">Loading orders...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Supabase CDN and Client Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-client.js"></script>
+
+    <!-- Modular JavaScript Logic Blocks -->
+    <script>
+        function showSection(id, element) {
+            document.querySelectorAll('.admin-section').forEach(sec => sec.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+            
+            document.querySelectorAll('.admin-tab').forEach(tab => tab.classList.remove('active'));
+            if (element) element.classList.add('active');
+        }
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (typeof supabaseClient === 'undefined') {
+                alert('Database connection failed. Supabase client missing.');
+                return;
+            }
+
+            // ==========================================
+            // 1. Security Route Guard (Admin Validation)
+            // ==========================================
+            const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
+
+            if (authError || !user) {
+                // If no user session exists, redirect immediately to login.html
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Query profiles table to fetch profile record
+            const { data: profile, error: profileError } = await supabaseClient
+                .from('profiles')
+                .select('is_admin')
+                .eq('id', user.id)
+                .single();
+
+            if (profileError || !profile || profile.is_admin !== true) {
+                // Not admin -> block entry and redirect back to customer homepage
+                alert('Access Denied. Administrator privileges required.');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            document.getElementById('admin-badge').textContent = 'Admin Access Granted';
+
+            // Handle Logout
+            document.getElementById('logout-btn').addEventListener('click', async (e) => {
+                e.preventDefault();
+                await supabaseClient.auth.signOut();
+                window.location.href = 'index.html';
+            });
+
+
+            // ==========================================
+            // 3. Database Operation Handlers
+            // ==========================================
+            const form = document.getElementById('product-form');
+            const tableBody = document.getElementById('inventory-body');
+
+            /**
+             * Read Inventory
+             * Pull all rows from the products table ordered by newest creation date
+             */
+            window.fetchAdminProducts = async function() {
+                const { data, error } = await supabaseClient
+                    .from('products')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) {
+                    console.error('Error fetching data:', error);
+                    tableBody.innerHTML = '<tr><td colspan="6" style="color: red;">Failed to load inventory.</td></tr>';
+                    return;
+                }
+
+                renderTable(data);
+            };
+
+            function renderTable(products) {
+                tableBody.innerHTML = '';
+
+                if (products.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="6">No items in inventory.</td></tr>';
+                    return;
+                }
+
+                products.forEach(p => {
+                    const row = document.createElement('tr');
+                    row.id = `row-${p.id}`;
+                    
+                    // Displaying UUID prefix cleanly
+                    const shortId = p.id.split('-')[0] + '...';
+                    
+                    row.innerHTML = `
+                        <td class="item-id" title="${p.id}">${shortId}</td>
+                        <td><img src="${p.image_url || ''}" class="thumbnail" onerror="this.src='https://via.placeholder.com/50?text=No+Img'"></td>
+                        <td>
+                            <span class="view-mode"><a href="product.html?id=${p.id}" style="color: var(--info); text-decoration: none; font-weight: 500;" target="_blank">${p.name}</a></span>
+                            <input type="text" class="edit-mode edit-input name-val" value="${p.name}" style="display:none;">
+                        </td>
+                        <td>
+                            <span class="view-mode">${p.category || 'N/A'}</span>
+                            <select class="edit-mode edit-input cat-val" style="display:none;">
+                                <option value="Women's Clothes" ${p.category==="Women's Clothes"?'selected':''}>Women's Clothes</option>
+                                <option value="Women's Shoes" ${p.category==="Women's Shoes"?'selected':''}>Women's Shoes</option>
+                                <option value="Women's Accessories" ${p.category==="Women's Accessories"?'selected':''}>Women's Accessories</option>
+                                <option value="Men's Clothes" ${p.category==="Men's Clothes"?'selected':''}>Men's Clothes</option>
+                                <option value="Men's Shoes" ${p.category==="Men's Shoes"?'selected':''}>Men's Shoes</option>
+                                <option value="Men's Accessories" ${p.category==="Men's Accessories"?'selected':''}>Men's Accessories</option>
+                                <option value="Kids' Clothes" ${p.category==="Kids' Clothes"?'selected':''}>Kids' Clothes</option>
+                                <option value="Kids' Accessories" ${p.category==="Kids' Accessories"?'selected':''}>Kids' Accessories</option>
+                            </select>
+                        </td>
+                        <td>
+                            <span class="view-mode">Rs. ${p.price}</span>
+                            <input type="number" step="0.01" class="edit-mode edit-input price-val" value="${p.price}" style="display:none;">
+                        </td>
+                        <td>
+                            <span class="view-mode">${p.stock_quantity}</span>
+                            <input type="number" class="edit-mode edit-input stock-val" value="${p.stock_quantity}" style="display:none;">
+                        </td>
+                        <td class="actions-cell">
+                            <button class="btn btn-info view-mode" onclick="toggleEdit('${p.id}')">Edit</button>
+                            <button class="btn btn-success edit-mode" onclick="updateProductStockAndPrice('${p.id}')" style="display:none;">Save</button>
+                            <button class="btn btn-danger view-mode" onclick="deleteProductById('${p.id}')">Delete</button>
+                            <button class="btn btn-danger edit-mode" onclick="toggleEdit('${p.id}')" style="display:none;">Cancel</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            }
+
+            /**
+             * Dynamic Variant Selectors
+             */
+            const categorySelect = document.getElementById('category');
+            const sizeContainer = document.getElementById('dynamic-sizes');
+            const sizeOptionsDiv = document.getElementById('size-options');
+            
+            categorySelect.addEventListener('change', (e) => {
+                const cat = e.target.value;
+                sizeOptionsDiv.innerHTML = '';
+                let sizes = [];
+                
+                if (cat.includes('Clothes') && !cat.includes('Kids')) {
+                    sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+                } else if (cat.includes('Kids\' Clothes')) {
+                    sizes = ['6-12 months', '1-2 yrs', '2-3 yrs', '3-4 yrs', '4-5 yrs'];
+                } else if (cat.includes('Shoes')) {
+                    sizes = ['US 6', 'US 7', 'US 8', 'US 9', 'US 10', 'US 11'];
+                }
+                
+                if (sizes.length > 0) {
+                    sizeContainer.style.display = 'block';
+                    sizes.forEach(size => {
+                        sizeOptionsDiv.innerHTML += `
+                            <label style="display: flex; align-items: center; gap: 6px; font-weight: 400;">
+                                <input type="checkbox" name="product_size" value="${size}"> ${size}
+                            </label>
+                        `;
+                    });
+                } else {
+                    sizeContainer.style.display = 'none';
+                }
+            });
+
+            window.addColorRow = function() {
+                const container = document.getElementById('color-options-container');
+                const row = document.createElement('div');
+                row.style.display = 'flex';
+                row.style.gap = '10px';
+                row.className = 'color-row';
+                row.innerHTML = `
+                    <input type="text" class="color-name" placeholder="Color Name (e.g. Indigo)" required style="flex: 1;">
+                    <input type="url" class="color-img" placeholder="Swatch Image URL (Optional)" style="flex: 2;">
+                    <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()" style="padding: 0.5rem 1rem;">X</button>
+                `;
+                container.appendChild(row);
+            };
+            
+            // Add initial color row
+            addColorRow();
+
+            /**
+             * Create Entry
+             * Capture values from the product creator form and run an .insert() query
+             */
+            window.submitNewProduct = async function(e) {
+                e.preventDefault();
+
+                // Collect selected sizes
+                const selectedSizes = Array.from(document.querySelectorAll('input[name="product_size"]:checked')).map(cb => cb.value);
+                
+                // Collect colors
+                const colorRows = document.querySelectorAll('.color-row');
+                const selectedColors = [];
+                colorRows.forEach(row => {
+                    const name = row.querySelector('.color-name').value.trim();
+                    const img = row.querySelector('.color-img').value.trim();
+                    if (name) {
+                        selectedColors.push({ name: name, image: img || null });
+                    }
+                });
+
+                const newProduct = {
+                    name: document.getElementById('name').value.trim(),
+                    price: parseFloat(document.getElementById('price').value),
+                    stock_quantity: parseInt(document.getElementById('stock').value, 10),
+                    image_url: document.getElementById('image').value.trim(),
+                    description: document.getElementById('description').value.trim(),
+                    category: document.getElementById('category').value,
+                    discount: parseFloat(document.getElementById('discount').value) || 0,
+                    shipping_fee: parseFloat(document.getElementById('shipping').value) || 0,
+                    additional_images: document.getElementById('additional_images').value.trim(),
+                    sizes: selectedSizes,
+                    colors: selectedColors
+                };
+
+                const { error } = await supabaseClient
+                    .from('products')
+                    .insert([newProduct]);
+
+                if (error) {
+                    console.error('Insert error:', error);
+                    alert('Error creating product: ' + error.message);
+                } else {
+                    form.reset();
+                    fetchAdminProducts(); // Refresh the data grid dynamically
+                }
+            };
+
+            // Attach form listener
+            form.addEventListener('submit', submitNewProduct);
+
+            /**
+             * Delete Entry
+             * Prompt confirmation and execute .delete().eq('id', id) transaction
+             */
+            window.deleteProductById = async function(id) {
+                if (!confirm('Are you sure you want to remove this item?')) {
+                    return;
+                }
+
+                const { error } = await supabaseClient
+                    .from('products')
+                    .delete()
+                    .eq('id', id);
+
+                if (error) {
+                    console.error('Delete error:', error);
+                    alert('Error deleting product: ' + error.message);
+                } else {
+                    fetchAdminProducts(); // Refresh the table
+                }
+            };
+
+            /**
+             * Helper to toggle inline edit mode
+             */
+            window.toggleEdit = function(id) {
+                const row = document.getElementById(`row-${id}`);
+                if (!row) return;
+
+                const viewEls = row.querySelectorAll('.view-mode');
+                const editEls = row.querySelectorAll('.edit-mode');
+                
+                const isEditing = editEls[0].style.display !== 'none';
+
+                if (isEditing) {
+                    viewEls.forEach(el => el.style.display = '');
+                    editEls.forEach(el => el.style.display = 'none');
+                } else {
+                    viewEls.forEach(el => el.style.display = 'none');
+                    editEls.forEach(el => el.style.display = 'inline-block');
+                }
+            };
+
+            /**
+             * Inline Value Updates
+             * Update the price or current stock level via a .update().eq('id', id) action
+             */
+            window.updateProductStockAndPrice = async function(id) {
+                const row = document.getElementById(`row-${id}`);
+                if (!row) return;
+
+                const updatedName = row.querySelector('.name-val').value.trim();
+                const updatedCategory = row.querySelector('.cat-val').value;
+                const updatedPrice = parseFloat(row.querySelector('.price-val').value);
+                const updatedStock = parseInt(row.querySelector('.stock-val').value, 10);
+
+                if (!updatedName || isNaN(updatedPrice) || isNaN(updatedStock)) {
+                    alert('Please enter valid values.');
+                    return;
+                }
+
+                const { error } = await supabaseClient
+                    .from('products')
+                    .update({
+                        name: updatedName,
+                        category: updatedCategory,
+                        price: updatedPrice,
+                        stock_quantity: updatedStock
+                    })
+                    .eq('id', id);
+
+                if (error) {
+                    console.error('Update error:', error);
+                    alert('Error updating product: ' + error.message);
+                } else {
+                    fetchAdminProducts(); // Refresh table and exit edit mode
+                }
+            };
+
+            // Order Summary Fetcher
+            window.fetchAdminOrders = async function() {
+                const ordersBody = document.getElementById('orders-body');
+                const { data, error } = await supabaseClient
+                    .from('orders')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) {
+                    console.error('Error fetching orders:', error);
+                    if (ordersBody) ordersBody.innerHTML = '<tr><td colspan="5" style="color: red;">Failed to load orders.</td></tr>';
+                    return;
+                }
+
+                if (!ordersBody) return;
+                ordersBody.innerHTML = '';
+
+                if (data.length === 0) {
+                    ordersBody.innerHTML = '<tr><td colspan="5">No orders found.</td></tr>';
+                    return;
+                }
+
+                data.forEach(order => {
+                    const row = document.createElement('tr');
+                    const shortOrderId = order.id.split('-')[0] + '...';
+                    const shortUserId = (order.user_id || 'Unknown').split('-')[0] + '...';
+                    const date = new Date(order.created_at).toLocaleString();
+                    
+                    row.innerHTML = `
+                        <td class="item-id" title="${order.id}">${shortOrderId}</td>
+                        <td class="item-id" title="${order.user_id}">${shortUserId}</td>
+                        <td>Rs. ${order.total}</td>
+                        <td><span class="badge" style="background-color: ${order.status === 'Pending' ? '#ffc107' : '#198754'}; color: #000;">${order.status}</span></td>
+                        <td>${date}</td>
+                    `;
+                    ordersBody.appendChild(row);
+                });
+            };
+
+            // Initialize dashboard tables on load
+            fetchAdminProducts();
+            fetchAdminOrders();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+/* Premium Admin Interface Layout Styling */
+
+/* Admin Layout Variables */
+:root {
+    --admin-sidebar-width: 260px;
+    --admin-bg: #f4f6f8;
+    --admin-surface: #ffffff;
+    --admin-border: #e9ecef;
+    --admin-text: #333333;
+    --admin-text-muted: #6c757d;
+    --admin-danger: #dc3545;
+    --admin-danger-hover: #c82333;
+    --admin-success: #198754;
+    --admin-success-hover: #157347;
+    --admin-gold: #c5a880;
+    --admin-gold-hover: #b59870;
+    --admin-blue: #0d6efd;
+    --admin-blue-hover: #0b5ed7;
+}
+
+body {
+    background-color: var(--admin-bg);
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    color: var(--admin-text);
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.admin-sidebar {
+    width: var(--admin-sidebar-width);
+    background-color: var(--admin-surface);
+    border-right: 1px solid var(--admin-border);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0;
+    position: fixed;
+    height: 100vh;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.03);
+    z-index: 10;
+}
+
+.admin-sidebar .logo {
+    padding: 0 24px 24px;
+    border-bottom: 1px solid var(--admin-border);
+    margin-bottom: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--admin-gold);
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-nav a {
+    padding: 14px 24px;
+    color: var(--admin-text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+    border-left: 3px solid transparent;
+}
+
+.sidebar-nav a:hover {
+    background-color: #f8f9fa;
+    color: var(--admin-text);
+}
+
+.sidebar-nav a.active {
+    background-color: #fdfaf5;
+    color: var(--admin-gold);
+    border-left: 3px solid var(--admin-gold);
+}
+
+/* Main Dashboard Area */
+.admin-main {
+    flex: 1;
+    margin-left: var(--admin-sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* Prevents overflow */
+}
+
+.admin-header {
+    background-color: var(--admin-surface);
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--admin-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.admin-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.user-info {
+    font-weight: 500;
+    color: var(--admin-text);
+    background: #f8f9fa;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.admin-content {
+    padding: 32px;
+}
+
+.admin-card {
+    background-color: var(--admin-surface);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    border: 1px solid var(--admin-border);
+}
+
+.admin-card h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-size: 1.25rem;
+    color: var(--admin-text);
+    border-bottom: 1px solid var(--admin-border);
+    padding-bottom: 12px;
+    font-weight: 600;
+}
+
+/* Form Styles */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.input-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--admin-text);
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background-color: #fff;
+    box-sizing: border-box;
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    outline: none;
+    border-color: var(--admin-gold);
+    box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.15);
+}
+
+/* Button Variants */
+.btn-primary, .btn-danger, .btn-edit, .btn-save {
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--admin-gold);
+    color: #fff;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: var(--admin-gold-hover);
+}
+
+.btn-danger {
+    background-color: var(--admin-danger);
+    color: #fff;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.btn-danger:hover {
+    background-color: var(--admin-danger-hover);
+}
+
+.btn-edit {
+    background-color: var(--admin-blue);
+    color: #fff;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-right: 8px;
+}
+
+.btn-edit:hover {
+    background-color: var(--admin-blue-hover);
+}
+
+.btn-save {
+    background-color: var(--admin-success);
+    color: #fff;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-right: 8px;
+}
+
+.btn-save:hover {
+    background-color: var(--admin-success-hover);
+}
+
+/* Table Styles */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.inventory-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.inventory-table th, .inventory-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.inventory-table th {
+    font-weight: 600;
+    background-color: #f8f9fa;
+    color: var(--admin-text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.inventory-table th:first-child {
+    border-top-left-radius: 6px;
+}
+
+.inventory-table th:last-child {
+    border-top-right-radius: 6px;
+}
+
+.inventory-table td {
+    vertical-align: middle;
+    font-size: 0.95rem;
+}
+
+.inventory-table tr:last-child td {
+    border-bottom: none;
+}
+
+.inventory-table tr:hover td {
+    background-color: #fdfdfd;
+}
+
+.thumb-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--admin-border);
+}
+
+/* Editable Inputs in Table */
+.edit-input {
+    width: 100%;
+    max-width: 150px;
+    padding: 8px;
+    border: 1px solid var(--admin-border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+
+.edit-input:focus {
+    outline: none;
+    border-color: var(--admin-gold);
+}
+
+.td-actions {
+    white-space: nowrap;
+}

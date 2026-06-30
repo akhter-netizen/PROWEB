@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - LS Riwaq</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #1a1a1a; /* Dark background matching reference */
+            --text-color: #f1f1f1;
+            --muted-color: #a0a0a0;
+            --border-color: #333;
+            --btn-black: #000;
+            --btn-white: #fff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .product-container {
+            max-width: 1200px;
+            margin: 100px auto 50px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        /* Gallery Layout */
+        .product-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+
+        /* Product Info Layout */
+        .product-info {
+            position: sticky;
+            top: 100px; /* Keep it in view while scrolling images */
+            height: max-content;
+        }
+
+        .product-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 500;
+            color: #fff;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .product-pricing {
+            margin-bottom: 10px;
+        }
+
+        .price-current {
+            font-size: 1.4rem;
+            color: #fff;
+        }
+
+        .price-original {
+            font-size: 1.1rem;
+            color: var(--muted-color);
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+
+        .shipping-note {
+            font-size: 0.85rem;
+            color: var(--muted-color);
+            margin-bottom: 25px;
+            text-decoration: underline;
+        }
+
+        /* Form Controls */
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .select-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: #fff;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            appearance: none;
+            outline: none;
+        }
+        
+        .select-input option {
+            background-color: var(--bg-color);
+            color: #fff;
+        }
+
+        /* Custom Variants */
+        .variant-group { margin-bottom: 25px; }
+        .variant-label { font-size: 0.95rem; color: #fff; margin-bottom: 12px; display: block; font-weight: 500;}
+        
+        .size-grid { display: flex; gap: 10px; flex-wrap: wrap; }
+        .size-box { 
+            border: 1px solid var(--border-color);
+            padding: 10px 18px; 
+            cursor: pointer; 
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            border-radius: 4px;
+            color: #fff;
+            background: transparent;
+        }
+        .size-box:hover { border-color: #c5a880; }
+        .size-box.selected { border-color: #c5a880; color: #c5a880; background: rgba(197, 168, 128, 0.1); }
+
+        .color-grid { display: flex; gap: 12px; flex-wrap: wrap; }
+        .color-box {
+            border: 2px solid transparent;
+            cursor: pointer;
+            padding: 2px;
+            border-radius: 6px;
+            transition: border-color 0.2s;
+        }
+        .color-box.selected { border-color: #c5a880; }
+        .color-swatch-img { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; display: block; }
+        .color-swatch-txt { 
+            padding: 10px 18px; 
+            border: 1px solid var(--border-color); 
+            border-radius: 4px; 
+            color: #fff;
+        }
+        .color-swatch-txt:hover { border-color: #c5a880; }
+
+        /* Quantity Selector */
+        .qty-wrapper {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 25px;
+        }
+
+        .qty-btn {
+            background: transparent;
+            color: #fff;
+            border: none;
+            padding: 12px 15px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .qty-input {
+            background: transparent;
+            color: #fff;
+            border: none;
+            text-align: center;
+            width: 50px;
+            font-size: 1rem;
+        }
+
+        /* Action Buttons */
+        .btn-add-cart-large {
+            display: block;
+            width: 100%;
+            background-color: var(--btn-black);
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 16px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+
+        .btn-add-cart-large:hover {
+            background-color: #333;
+        }
+
+        .btn-buy-now {
+            display: block;
+            width: 100%;
+            background-color: var(--btn-white);
+            color: var(--btn-black);
+            border: none;
+            padding: 16px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-buy-now:hover {
+            opacity: 0.9;
+        }
+
+        /* Description */
+        .product-description {
+            font-size: 0.95rem;
+            color: var(--muted-color);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .product-description ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .product-description li {
+            margin-bottom: 8px;
+        }
+
+        /* Sections below main content */
+        .section-divider {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: left;
+            color: #fff;
+        }
+
+        .reviews-title {
+            text-align: center;
+        }
+
+        /* Related Products Grid */
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .related-card {
+            background: transparent;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .related-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .related-img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .related-title {
+            font-size: 0.9rem;
+            color: #fff;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .related-price {
+            font-size: 0.9rem;
+            color: var(--muted-color);
+        }
+
+        /* Reviews Block */
+        .reviews-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            padding: 20px 0;
+        }
+
+        .review-stars {
+            color: #ffd700;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            color: var(--muted-color);
+            font-size: 1.1rem;
+        }
+
+        .btn-review {
+            background-color: var(--btn-black);
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 12px 30px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 900px) {
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+            .product-info {
+                position: relative;
+                top: 0;
+            }
+            .related-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .reviews-container {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            .reviews-container > div {
+                border-right: none !important;
+                border-bottom: 1px solid var(--border-color);
+                padding-bottom: 20px;
+            }
+        }
+        
+        .loading-state {
+            text-align: center;
+            padding: 100px;
+            font-size: 1.2rem;
+            color: var(--muted-color);
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" style="background-color: #111; border-bottom: 1px solid var(--border-color);">
+        <div class="logo">
+            <a href="index.html">
+                <span class="logo-en" style="color:#fff;">LS Riwaq</span>
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" style="color:#ccc;">Home</a>
+            <a href="category.html?type=Men" style="color:#ccc;">Men</a>
+            <a href="category.html?type=Women" style="color:#ccc;">Women</a>
+            <a href="category.html?type=Kids" style="color:#ccc;">Kids</a>
+            <a href="category.html?type=Accessories" style="color:#ccc;">Accessories</a>
+            <a href="cart.html" id="nav-cart-btn" style="display: none; color:#ccc;">🛒 Cart (0)</a>
+            <a href="login.html" id="nav-login-btn" class="nav-btn" style="color:#fff; border-color:#fff;">Login</a>
+            <a href="admin.html" id="nav-admin-btn" class="nav-btn" style="display: none; border-color: var(--gold-primary); color: var(--gold-primary); margin-left: 10px;">Admin Dashboard</a>
+            <span id="nav-user-name" style="display: none; color: #fff; font-weight: 500; margin: 0 10px;"></span>
+            <a href="#" id="nav-logout-btn" class="nav-btn" style="display: none; color:#fff; border-color:#fff;">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div id="product-root" class="product-container">
+            <div class="loading-state">Loading product details...</div>
+        </div>
+
+        <!-- Related Products Section -->
+        <div class="section-divider" id="related-section" style="display: none;">
+            <h3 class="section-title">Related products</h3>
+            <div class="related-grid" id="related-grid">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+
+        <!-- Customer Reviews Section -->
+        <div class="section-divider" style="padding-bottom: 100px;">
+            <h3 class="section-title reviews-title">Customer Reviews</h3>
+            
+            <div id="review-stats-container" class="reviews-container">
+                <div style="padding-right: 50px; border-right: 1px solid var(--border-color); text-align: center;">
+                    <div id="avg-stars" class="review-stars">☆☆☆☆☆</div>
+                    <div id="avg-text" class="review-text">No reviews yet</div>
+                </div>
+                <div>
+                    <button class="btn-review" onclick="toggleReviewForm()">Write a review</button>
+                </div>
+            </div>
+
+            <!-- Review Form -->
+            <div id="review-form-container" style="display: none; max-width: 600px; margin: 30px auto; background: #222; padding: 25px; border-radius: 8px; border: 1px solid var(--border-color);">
+                <h4 style="margin-bottom: 20px; color: #fff; font-size: 1.2rem;">Write Your Review</h4>
+                <div style="margin-bottom: 15px;">
+                    <label style="display:block; color:#ccc; margin-bottom: 8px;">Rating (1-5)</label>
+                    <select id="review-rating" class="select-input" style="margin-bottom: 0;">
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Good</option>
+                        <option value="3">3 - Average</option>
+                        <option value="2">2 - Poor</option>
+                        <option value="1">1 - Terrible</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display:block; color:#ccc; margin-bottom: 8px;">Review Text</label>
+                    <textarea id="review-text" rows="4" style="width: 100%; padding: 12px; background: transparent; border: 1px solid var(--border-color); color: #fff; border-radius: 4px; font-family: inherit;" placeholder="Tell us what you think..."></textarea>
+                </div>
+                <button class="btn-review" style="width: 100%;" onclick="submitReview()">Submit Review</button>
+            </div>
+
+            <!-- Reviews List -->
+            <div id="reviews-list" style="max-width: 800px; margin: 40px auto 0 auto; display: flex; flex-direction: column; gap: 20px;">
+                <!-- Reviews injected here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Supabase CDN and Client Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-client.js"></script>
+
+    <script>
+        let currentProductData = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const productRoot = document.getElementById('product-root');
+
+            if (!productId) {
+                productRoot.innerHTML = '<div class="loading-state">Product not found. <a href="index.html" style="color:#fff;">Return Home</a></div>';
+                return;
+            }
+
+            try {
+                const { data: product, error } = await supabaseClient
+                    .from('products')
+                    .select('*')
+                    .eq('id', productId)
+                    .single();
+
+                if (error || !product) {
+                    throw new Error('Product not found in database.');
+                }
+
+                currentProductData = product;
+
+                let allImages = [product.image_url];
+                if (product.additional_images) {
+                    const extra = product.additional_images.split(',').map(u => u.trim()).filter(u => u);
+                    allImages = allImages.concat(extra);
+                }
+
+                const galleryHTML = allImages.map(img => `<img src="${img}" class="gallery-img" onerror="this.src='https://via.placeholder.com/600x800?text=No+Image'">`).join('');
+
+                // Calculate Pricing
+                const basePrice = Number(product.price);
+                const discount = Number(product.discount || 0);
+                const finalPrice = basePrice - discount;
+
+                let priceHTML = `<span class="price-current">Rs.${finalPrice.toFixed(2)} PKR</span>`;
+                if (discount > 0) {
+                    priceHTML += `<span class="price-original">Rs.${basePrice.toFixed(2)}</span>`;
+                }
+
+                // Format Description as list items if it contains newlines, else just text
+                let descHTML = product.description || 'Premium quality item from LS Riwaq.';
+                if (descHTML.includes('\n')) {
+                    const lines = descHTML.split('\n').filter(l => l.trim().length > 0);
+                    descHTML = '<ul>' + lines.map(l => `<li>${l}</li>`).join('') + '</ul>';
+                }
+
+                // Dynamic Sizes
+                let sizeHTML = '';
+                if (product.sizes && Array.isArray(product.sizes) && product.sizes.length > 0) {
+                    const sizeBoxes = product.sizes.map((s, idx) => `
+                        <div class="size-box ${idx === 0 ? 'selected' : ''}" onclick="selectVariant(this, 'size', '${s}')">${s}</div>
+                    `).join('');
+                    sizeHTML = `
+                        <div class="variant-group">
+                            <label class="variant-label">Size</label>
+                            <div class="size-grid">${sizeBoxes}</div>
+                            <input type="hidden" id="variant-size" value="${product.sizes[0]}">
+                        </div>
+                    `;
+                }
+
+                // Dynamic Colors
+                let colorHTML = '';
+                if (product.colors && Array.isArray(product.colors) && product.colors.length > 0) {
+                    const colorBoxes = product.colors.map((c, idx) => {
+                        if (c.image) {
+                            return `<div class="color-box ${idx === 0 ? 'selected' : ''}" onclick="selectVariant(this, 'color', '${c.name}')" title="${c.name}">
+                                        <img src="${c.image}" class="color-swatch-img" alt="${c.name}">
+                                    </div>`;
+                        } else {
+                            return `<div class="color-box ${idx === 0 ? 'selected' : ''}" onclick="selectVariant(this, 'color', '${c.name}')">
+                                        <div class="color-swatch-txt">${c.name}</div>
+                                    </div>`;
+                        }
+                    }).join('');
+                    colorHTML = `
+                        <div class="variant-group">
+                            <label class="variant-label">Color Family</label>
+                            <div class="color-grid">${colorBoxes}</div>
+                            <input type="hidden" id="variant-color" value="${product.colors[0].name}">
+                        </div>
+                    `;
+                }
+
+                productRoot.innerHTML = `
+                    <div class="product-gallery">
+                        ${galleryHTML}
+                    </div>
+                    <div class="product-info">
+                        <h1 class="product-title">${product.name}</h1>
+                        
+                        <div class="product-pricing">
+                            ${priceHTML}
+                        </div>
+
+                        <div class="shipping-note">
+                            Shipping calculated at checkout.
+                        </div>
+                        
+                        ${sizeHTML}
+                        ${colorHTML}
+
+                        <label class="form-label">Quantity</label>
+                        <div class="qty-wrapper">
+                            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                            <input type="text" id="add-qty" class="qty-input" value="1" readonly>
+                            <button class="qty-btn" onclick="changeQty(1)">+</button>
+                        </div>
+
+                        <button class="btn-add-cart-large" onclick="handleAddToCart(false)">
+                            Add to cart
+                        </button>
+                        <button class="btn-buy-now" onclick="handleAddToCart(true)">
+                            Buy it now
+                        </button>
+
+                        <div class="product-description">
+                            ${descHTML}
+                        </div>
+                        
+                        <div style="margin-top: 20px; font-size: 0.9rem;">
+                            <a href="#" style="color:#fff; text-decoration:none;">↑ Share</a>
+                        </div>
+                    </div>
+                `;
+
+                // Fetch Related Products
+                fetchRelatedProducts(productId);
+                
+                // Fetch Reviews
+                loadReviews(productId);
+
+                // Authentication Header Setup
+                const { data: { user } } = await supabaseClient.auth.getUser();
+                if (user) {
+                    document.getElementById('nav-login-btn').style.display = 'none';
+                    document.getElementById('nav-logout-btn').style.display = 'inline-block';
+                    document.getElementById('nav-cart-btn').style.display = 'inline-block';
+                }
+
+                updateCartCount();
+
+                document.getElementById('nav-logout-btn').addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    await supabaseClient.auth.signOut();
+                    window.location.href = 'index.html';
+                });
+
+            } catch (err) {
+                console.error(err);
+                productRoot.innerHTML = '<div class="loading-state">Error loading product details.</div>';
+            }
+        });
+
+        function changeQty(delta) {
+            const input = document.getElementById('add-qty');
+            let val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+
+        function selectVariant(element, type, val) {
+            const container = element.parentElement;
+            Array.from(container.children).forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            if (type === 'size') {
+                document.getElementById('variant-size').value = val;
+            } else if (type === 'color') {
+                document.getElementById('variant-color').value = val;
+            }
+        }
+
+        async function fetchRelatedProducts(excludeId) {
+            try {
+                const { data: products, error } = await supabaseClient
+                    .from('products')
+                    .select('*')
+                    .neq('id', excludeId)
+                    .limit(4);
+
+                if (!error && products && products.length > 0) {
+                    document.getElementById('related-section').style.display = 'block';
+                    const grid = document.getElementById('related-grid');
+                    grid.innerHTML = products.map(p => {
+                        const finalPrice = Number(p.price) - Number(p.discount || 0);
+                        return `
+                            <div class="related-card" onclick="window.location.href='product.html?id=${p.id}'">
+                                <img src="${p.image_url}" class="related-img" onerror="this.src='https://via.placeholder.com/300?text=No+Img'">
+                                <div class="related-title">${p.name}</div>
+                                <div class="related-price">Rs.${finalPrice.toFixed(2)} PKR</div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            } catch(e) {
+                console.error("Failed to load related products", e);
+            }
+        }
+
+        function handleAddToCart(buyNow) {
+            if (!currentProductData) return;
+
+            const qty = parseInt(document.getElementById('add-qty').value);
+            const size = document.getElementById('variant-size').value;
+            const color = document.getElementById('variant-color').value;
+
+            const basePrice = Number(currentProductData.price);
+            const discount = Number(currentProductData.discount || 0);
+            const finalPrice = basePrice - discount;
+
+            // Optional: You could append size/color to the name so it shows in cart
+            const cartItemName = `${currentProductData.name} - ${size} / ${color}`;
+
+            let cart = JSON.parse(localStorage.getItem('ls_cart') || '[]');
+            
+            // Check if exact variant exists
+            const existingItem = cart.find(item => item.id === currentProductData.id && item.name === cartItemName);
+            
+            if (existingItem) {
+                existingItem.qty += qty;
+            } else {
+                cart.push({ 
+                    id: currentProductData.id, 
+                    name: cartItemName, 
+                    price: finalPrice, 
+                    img: currentProductData.image_url, 
+                    qty: qty 
+                });
+            }
+            
+            localStorage.setItem('ls_cart', JSON.stringify(cart));
+            updateCartCount();
+
+            if (buyNow) {
+                window.location.href = 'cart.html';
+            } else {
+                alert('Item added to cart!');
+            }
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('ls_cart') || '[]');
+            const cartBtn = document.getElementById('nav-cart-btn');
+            if(cartBtn) cartBtn.innerText = '🛒 Cart (' + cart.reduce((sum, item) => sum + item.qty, 0) + ')';
+        }
+
+        // --- Reviews Logic ---
+        async function loadReviews(productId) {
+            try {
+                const { data: reviews, error } = await supabaseClient
+                    .from('reviews')
+                    .select('rating, review_text, created_at, profiles(full_name)')
+                    .eq('product_id', productId)
+                    .order('created_at', { ascending: false });
+                
+                if (error) throw error;
+                
+                renderReviews(reviews);
+            } catch (err) {
+                console.error("Error loading reviews", err);
+            }
+        }
+
+        function renderReviews(reviews) {
+            const list = document.getElementById('reviews-list');
+            const avgStars = document.getElementById('avg-stars');
+            const avgText = document.getElementById('avg-text');
+            
+            if (!reviews || reviews.length === 0) {
+                list.innerHTML = '<div style="text-align: center; color: var(--muted-color); font-size: 1.1rem;">Be the first to review this product!</div>';
+                avgStars.innerHTML = '☆☆☆☆☆';
+                avgText.innerHTML = '0 reviews';
+                return;
+            }
+            
+            const total = reviews.reduce((sum, r) => sum + r.rating, 0);
+            const avg = total / reviews.length;
+            
+            avgText.innerHTML = `${avg.toFixed(1)} out of 5 (${reviews.length} review${reviews.length > 1 ? 's' : ''})`;
+            avgStars.innerHTML = '★'.repeat(Math.round(avg)) + '☆'.repeat(5 - Math.round(avg));
+            
+            list.innerHTML = reviews.map(r => {
+                const date = new Date(r.created_at).toLocaleDateString();
+                const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+                const name = r.profiles ? r.profiles.full_name : 'Verified Customer';
+                
+                return `
+                    <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: #ffd700; font-size: 1.1rem;">${stars}</span>
+                            <span style="color: var(--muted-color); font-size: 0.9rem;">${date}</span>
+                        </div>
+                        <div style="font-weight: 500; margin-bottom: 8px; color: #fff;">${name}</div>
+                        <div style="color: #ccc; line-height: 1.5;">${r.review_text || ''}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function toggleReviewForm() {
+            const { data: { user } } = await supabaseClient.auth.getUser();
+            if (!user) {
+                alert('Please log in to write a review.');
+                window.location.href = 'index.html#login';
+                return;
+            }
+            const form = document.getElementById('review-form-container');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        async function submitReview() {
+            const rating = parseInt(document.getElementById('review-rating').value);
+            const text = document.getElementById('review-text').value.trim();
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            
+            const { data: { user } } = await supabaseClient.auth.getUser();
+            if (!user) return;
+            
+            try {
+                const { error } = await supabaseClient
+                    .from('reviews')
+                    .insert([{
+                        product_id: productId,
+                        user_id: user.id,
+                        rating: rating,
+                        review_text: text
+                    }]);
+                
+                if (error) throw error;
+                
+                alert('Review submitted successfully!');
+                document.getElementById('review-text').value = '';
+                document.getElementById('review-form-container').style.display = 'none';
+                
+                loadReviews(productId);
+            } catch (err) {
+                console.error("Submit review error:", err);
+                alert("Failed to submit review. Note: You must be logged in.");
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category - LS Riwaq</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .category-header {
+            padding: 120px 20px 40px 20px;
+            text-align: center;
+            background-color: var(--dark-navy);
+            color: #fff;
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .category-subtitle {
+            font-size: 1.1rem;
+            color: #ccc;
+            font-weight: 300;
+        }
+
+        .category-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--dark-navy);
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .loading-state, .empty-state {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+
+        /* Product Card overrides for clean grid */
+        .product-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+        }
+
+        .product-info-card {
+            padding: 20px;
+        }
+
+        .product-title-card {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-navy);
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-price-card {
+            font-size: 1rem;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" style="background-color: var(--dark-navy);">
+        <div class="logo">
+            <a href="index.html">
+                <span class="logo-en" style="color: #fff;">LS Riwaq</span>
+                <span class="logo-ar" style="color: var(--gold-primary);">LS رِواق</span>
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" style="color: #fff;">Home</a>
+            <a href="category.html?type=Men" style="color: #fff;">Men</a>
+            <a href="category.html?type=Women" style="color: #fff;">Women</a>
+            <a href="category.html?type=Kids" style="color: #fff;">Kids</a>
+            <a href="category.html?type=Accessories" style="color: #fff;">Accessories</a>
+            <a href="cart.html" id="nav-cart-btn" style="display: none; color: #fff;">🛒 Cart (0)</a>
+            <a href="login.html" id="nav-login-btn" class="nav-btn" style="border-color: #fff; color: #fff;">Login</a>
+            <a href="admin.html" id="nav-admin-btn" class="nav-btn" style="display: none; border-color: var(--gold-primary); color: var(--gold-primary); margin-left: 10px;">Admin Dashboard</a>
+            <span id="nav-user-name" style="display: none; color: var(--gold-primary); font-weight: 500; margin: 0 10px;"></span>
+            <a href="#" id="nav-logout-btn" class="nav-btn" style="display: none; border-color: #fff; color: #fff;">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="category-header">
+        <h1 class="category-title" id="page-title">Loading...</h1>
+        <p class="category-subtitle" id="page-subtitle">Discover our exclusive collection</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="category-container" id="category-root">
+        <div class="loading-state">Fetching collection...</div>
+    </main>
+
+    <!-- Supabase Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-client.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('type') || 'Men'; // Default to Men if missing
+
+            document.getElementById('page-title').textContent = type + "'s Collection";
+            const root = document.getElementById('category-root');
+
+            try {
+                // Determine what to query based on type
+                if (type === 'Accessories') {
+                    // Special Accessories View (3-way split)
+                    document.getElementById('page-title').textContent = "Accessories";
+                    document.getElementById('page-subtitle').textContent = "Complete your look with our premium accessories.";
+                    
+                    const { data: products, error } = await supabaseClient
+                        .from('products')
+                        .select('*')
+                        .in('category', ["Women's Accessories", "Men's Accessories", "Kids' Accessories"])
+                        .order('created_at', { ascending: false });
+                        
+                    if (error) throw error;
+                    
+                    const womensAcc = products.filter(p => p.category === "Women's Accessories");
+                    const mensAcc = products.filter(p => p.category === "Men's Accessories");
+                    const kidsAcc = products.filter(p => p.category === "Kids' Accessories");
+                    
+                    let html = '';
+                    html += buildSection("Women's Accessories", womensAcc);
+                    html += buildSection("Men's Accessories", mensAcc);
+                    html += buildSection("Kids' Accessories", kidsAcc);
+                    
+                    if (products.length === 0) {
+                        html = '<div class="empty-state">No accessories available right now. Check back soon!</div>';
+                    }
+                    
+                    root.innerHTML = html;
+
+                } else {
+                    // Standard Clothes View (Men, Women, Kids)
+                    let targetCategory = "";
+                    if (type === 'Men') targetCategory = "Men's Clothes";
+                    else if (type === 'Women') targetCategory = "Women's Clothes";
+                    else if (type === 'Kids') targetCategory = "Kids' Clothes";
+                    
+                    const { data: products, error } = await supabaseClient
+                        .from('products')
+                        .select('*')
+                        .eq('category', targetCategory)
+                        .order('created_at', { ascending: false });
+                        
+                    if (error) throw error;
+                    
+                    if (products.length === 0) {
+                        root.innerHTML = '<div class="empty-state">No products available in this category right now. Check back soon!</div>';
+                    } else {
+                        root.innerHTML = `
+                            <div class="products-grid">
+                                ${products.map(p => createCard(p)).join('')}
+                            </div>
+                        `;
+                    }
+                }
+
+                // Auth state
+                const { data: { user } } = await supabaseClient.auth.getUser();
+                if (user) {
+                    document.getElementById('nav-login-btn').style.display = 'none';
+                    document.getElementById('nav-logout-btn').style.display = 'inline-block';
+                    document.getElementById('nav-cart-btn').style.display = 'inline-block';
+                }
+
+                // Update cart UI
+                const cart = JSON.parse(localStorage.getItem('ls_cart') || '[]');
+                const cartBtn = document.getElementById('nav-cart-btn');
+                if(cartBtn) cartBtn.innerText = '🛒 Cart (' + cart.reduce((sum, item) => sum + item.qty, 0) + ')';
+
+                document.getElementById('nav-logout-btn').addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    await supabaseClient.auth.signOut();
+                    window.location.href = 'index.html';
+                });
+
+            } catch (err) {
+                console.error(err);
+                root.innerHTML = '<div class="loading-state" style="color: red;">Error loading products.</div>';
+            }
+        });
+
+        function buildSection(title, products) {
+            if (products.length === 0) return '';
+            return `
+                <h2 class="section-heading">${title}</h2>
+                <div class="products-grid">
+                    ${products.map(p => createCard(p)).join('')}
+                </div>
+            `;
+        }
+
+        function createCard(product) {
+            const finalPrice = Number(product.price) - Number(product.discount || 0);
+            return `
+                <div class="product-card" onclick="window.location.href='product.html?id=${product.id}'">
+                    <img src="${product.image_url}" class="product-img" onerror="this.src='https://via.placeholder.com/300x400?text=No+Image'">
+                    <div class="product-info-card">
+                        <div class="product-title-card">${product.name}</div>
+                        <div class="product-price-card">Rs. ${finalPrice.toFixed(2)}</div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
